@@ -4,3 +4,5 @@ target/
 .idea/
 *.class
 *.log
+img/productos/*_mouse-test.png
+/img/images.jpg

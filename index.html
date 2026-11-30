@@ -4,609 +4,769 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>TechLab E-Commerce</title>
-
   <link rel="stylesheet" href="css/styles.css" />
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="d-flex justify-content-between align-items-center p-3 bg-light">
+  <!-- CONTENEDOR DE TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-    <img src="https://dummyimage.com/300x300/cccccc/000000.png" width="100" height="100" alt="Logo TechLab" />
+  <!-- =====================================================
+       VISTA TIENDA PÚBLICA
+       ===================================================== -->
+  <div id="view-tienda" class="app-view active">
 
-    <nav>
-      <ul class="menu d-flex list-unstyled gap-3 mb-0">
+    <!-- HEADER / NAVEGACIÓN TIENDA -->
+    <header class="store-header">
+      <div class="store-nav-container">
+        <a href="#inicio" class="store-brand" id="brand-link">
+          <span class="brand-badge">⚡</span>
+          <span class="brand-name">TechLab</span>
+        </a>
 
-        <li class="itemMenu">
-          <a href="#productos" class="text-dark">
-            Productos
-          </a>
-        </li>
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
 
-        <li class="itemMenu">
-          <a href="#reseñas" class="text-dark">
-            Reseñas
-          </a>
-        </li>
-
-        <li class="itemMenu">
-          <a href="#carrito" class="text-dark" id="open-cart">
-            Carrito (<span id="cart-counter-nav">0</span>)
-          </a>
-        </li>
-
-        <li class="itemMenu">
-          <a href="#administracion" class="text-dark">
-            Administración
-          </a>
-        </li>
-
-        <li class="itemMenu">
-          <a href="#redes-sociales" class="text-dark">
-            Redes Sociales
-          </a>
-        </li>
-
-      </ul>
-    </nav>
-
-  </header>
-
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="main-content">
-
-
-    <!-- PORTADA -->
-    <section class="portada text-center p-5">
-
-      <h1>TechLab E-Commerce</h1>
-
-      <p>
-        Tienda online desarrollada con Java, Spring Boot,
-        MySQL y JavaScript.
-      </p>
-
-    </section>
-
-
-    <!-- PRODUCTOS -->
-    <section id="productos" class="contenedorCards container my-5">
-
-      <h2 class="text-center mb-4">
-        Productos
-      </h2>
-
-      <div id="productos-container" class="d-flex flex-wrap justify-content-around gap-3">
-        <!-- Productos cargados desde Spring Boot -->
+        <nav class="store-nav" id="store-nav">
+          <ul class="store-menu">
+            <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+            <li><a href="#productos" class="nav-link">Productos</a></li>
+            <li><a href="#reseñas" class="nav-link">Reseñas</a></li>
+            <li>
+              <button type="button" class="nav-link nav-cart-btn" id="open-cart">
+                <span>🛒 Carrito</span>
+                <span class="cart-badge" id="cart-counter-nav">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="btn btn-outline-primary btn-sm btn-nav-admin" id="nav-btn-admin">
+                ⚙️ Administración
+              </button>
+            </li>
+          </ul>
+        </nav>
       </div>
+    </header>
 
-    </section>
+    <!-- MAIN TIENDA -->
+    <main class="store-main">
 
-
-    <!-- RESEÑAS -->
-    <section id="reseñas" class="container my-5">
-
-      <h2 class="text-center mb-4">
-        Reseñas
-      </h2>
-
-      <div class="row g-4">
-
-
-        <!-- CLIENTE 1 -->
-        <div class="col-12 col-md-4">
-
-          <div class="card h-100">
-
-            <img src="https://dummyimage.com/150x150/cccccc/000000.png" width="150" height="150" class="card-img-top"
-              alt="Cliente 1" />
-
-            <div class="card-body">
-
-              <h5 class="card-title">
-                Cliente 1
-              </h5>
-
-              <p class="card-text">
-                Excelente experiencia de compra.
-                El producto llegó correctamente y cumplió
-                con mis expectativas.
-              </p>
-
-            </div>
-
+      <!-- HERO / PORTADA -->
+      <section id="inicio" class="store-hero">
+        <div class="hero-content">
+          <span class="hero-tag">Tecnología & Hardware de Vanguardia</span>
+          <h1 class="hero-title">TechLab E-Commerce</h1>
+          <p class="hero-subtitle">
+            Tienda online de productos tecnológicos desarrollada con arquitectura robusta en Java, Spring Boot, MySQL y JavaScript Vanilla.
+          </p>
+          <div class="hero-actions">
+            <a href="#productos" class="btn btn-primary btn-lg">Explorar Catálogo</a>
+            <button type="button" class="btn btn-outline btn-lg" id="hero-btn-admin">Panel de Gestión</button>
           </div>
+        </div>
+      </section>
 
+      <!-- SECCIÓN PRODUCTOS -->
+      <section id="productos" class="store-section container">
+        <div class="section-header">
+          <div>
+            <span class="section-badge">Catálogo</span>
+            <h2 class="section-title">Nuestros Productos</h2>
+          </div>
+          <p class="section-desc">Seleccioná los mejores componentes y periféricos con stock en tiempo real.</p>
         </div>
 
+        <div id="productos-container" class="products-grid">
+          <!-- Tarjetas cargadas dinámicamente desde el backend -->
+        </div>
+      </section>
 
-        <!-- CLIENTE 2 -->
-        <div class="col-12 col-md-4">
-
-          <div class="card h-100">
-
-            <img src="https://dummyimage.com/150x150/cccccc/000000.png" width="150" height="150" class="card-img-top"
-              alt="Cliente 2" />
-
-            <div class="card-body">
-
-              <h5 class="card-title">
-                Cliente 2
-              </h5>
-
-              <p class="card-text">
-                La compra fue rápida y sencilla.
-                Muy buena experiencia utilizando la tienda.
-              </p>
-
-            </div>
-
+      <!-- SECCIÓN RESEÑAS -->
+      <section id="reseñas" class="store-section store-section-alt">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-badge">Opiniones</span>
+            <h2 class="section-title">Experiencias de Clientes</h2>
+            <p class="section-desc">Conocé qué dicen quienes ya compran en TechLab.</p>
           </div>
 
-        </div>
-
-
-        <!-- CLIENTE 3 -->
-        <div class="col-12 col-md-4">
-
-          <div class="card h-100">
-
-            <img src="https://dummyimage.com/150x150/cccccc/000000.png" width="150" height="150" class="card-img-top"
-              alt="Cliente 3" />
-
-            <div class="card-body">
-
-              <h5 class="card-title">
-                Cliente 3
-              </h5>
-
-              <p class="card-text">
-                Encontré fácilmente el producto que buscaba
-                y pude realizar mi pedido sin problemas.
+          <div class="reviews-grid">
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-avatar">EG</div>
+                <div>
+                  <h4 class="review-name">Emilio G.</h4>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">
+                Excelente experiencia de compra. El pedido llegó súper rápido, el mouse gamer funciona a la perfección y la confirmación de stock es instantánea.
               </p>
-
             </div>
 
-          </div>
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-avatar">LM</div>
+                <div>
+                  <h4 class="review-name">Lucas M.</h4>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">
+                La notebook gamer vino en impecable estado. La atención y la transparencia con el stock disponible me dieron total tranquilidad para comprar.
+              </p>
+            </div>
 
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-avatar">SR</div>
+                <div>
+                  <h4 class="review-name">Sofía R.</h4>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">
+                Interfaz limpia, rápida y muy fácil de usar. Pude armar mi carrito en segundos y consultar el seguimiento de mi pedido sin ninguna complicación.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER TIENDA -->
+    <footer id="redes-sociales" class="store-footer">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <div class="brand-name">⚡ TechLab</div>
+          <p class="text-muted">Trabajo Final Integrador — Java Spring Boot & JavaScript Vanilla.</p>
         </div>
 
+        <div class="footer-links">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#reseñas">Reseñas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-social">
+          <h4>Conectate</h4>
+          <div class="social-tags">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.x.com" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
+        </div>
       </div>
-
-    </section>
-
-
-    <!-- ADMINISTRACIÓN -->
-    <section id="administracion" class="container my-5 py-5">
-
-      <div class="text-center mb-5">
-
-        <h2>
-          Administración
-        </h2>
-
-        <p class="text-muted">
-          Panel de gestión del e-commerce
-        </p>
-
+      <div class="footer-bottom text-center">
+        <p>&copy; 2026 TechLab E-Commerce. Todos los derechos reservados.</p>
       </div>
+    </footer>
+
+  </div>
 
 
-      <div class="row g-4 justify-content-center">
+  <!-- =====================================================
+       VISTA PANEL DE ADMINISTRACIÓN (DASHBOARD SPA)
+       ===================================================== -->
+  <div id="view-admin" class="app-view">
+    <div class="admin-layout">
 
+      <!-- MENÚ LATERAL ADMIN -->
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="admin-sidebar-header">
+          <div class="admin-brand">
+            <span class="brand-badge">⚡</span>
+            <div class="brand-text">
+              <span class="brand-title">TECHLAB</span>
+              <span class="brand-subtitle">Panel Admin</span>
+            </div>
+          </div>
+          <button type="button" class="admin-sidebar-close" id="admin-sidebar-close" aria-label="Cerrar panel">✕</button>
+        </div>
 
-        <!-- ADMIN PRODUCTOS -->
-        <div class="col-12 col-md-6 col-lg-4">
+        <nav class="admin-nav">
+          <ul class="admin-menu">
+            <li>
+              <button type="button" class="admin-nav-item active" data-tab="dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Dashboard</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="admin-nav-item" data-tab="productos">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Productos</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="admin-nav-item" data-tab="categorias">
+                <span class="nav-icon">🏷️</span>
+                <span class="nav-text">Categorías</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="admin-nav-item" data-tab="stock">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Control de Stock</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="admin-nav-item" data-tab="pedidos">
+                <span class="nav-icon">🛒</span>
+                <span class="nav-text">Pedidos</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="admin-nav-item" data-tab="usuarios">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Usuarios</span>
+              </button>
+            </li>
+          </ul>
 
-          <div class="card h-100 shadow-sm border-primary">
+          <div class="admin-nav-divider"></div>
 
-            <div class="card-body text-center">
+          <div class="admin-nav-footer">
+            <button type="button" class="btn-volver-tienda" id="btn-volver-tienda">
+              <span class="nav-icon">←</span>
+              <span>Volver a la tienda</span>
+            </button>
+          </div>
+        </nav>
+      </aside>
 
-              <div class="mb-3" style="font-size: 3rem;">
-                📦
+      <!-- OVERLAY PARA SIDEBAR MÓVIL -->
+      <div id="admin-sidebar-overlay" class="admin-sidebar-overlay"></div>
+
+      <!-- CONTENIDO PRINCIPAL ADMIN -->
+      <main class="admin-main-area">
+
+        <!-- TOPBAR ADMIN -->
+        <header class="admin-topbar">
+          <div class="admin-topbar-left">
+            <button type="button" class="btn-toggle-admin-sidebar" id="btn-toggle-admin-sidebar" aria-label="Menú">
+              ☰
+            </button>
+            <div>
+              <h1 class="admin-current-title" id="admin-header-title">Dashboard</h1>
+              <p class="admin-current-subtitle" id="admin-header-subtitle">Resumen general del estado del sistema</p>
+            </div>
+          </div>
+
+          <div class="admin-topbar-actions">
+            <button type="button" class="btn btn-outline-primary btn-sm" id="topbar-btn-tienda">
+              ← Ver Tienda
+            </button>
+          </div>
+        </header>
+
+        <!-- CONTENEDOR DE SECCIONES (SOLO LA ACTIVA ES VISIBLE) -->
+        <div class="admin-views-wrapper">
+
+          <!-- 1. SECCIÓN: DASHBOARD GENERAL -->
+          <section id="admin-sec-dashboard" class="admin-sec active">
+            <!-- TARJETAS DE RESUMEN KPI -->
+            <div class="kpi-grid">
+              <div class="kpi-card kpi-blue" onclick="cambiarTabAdmin('productos')">
+                <div class="kpi-icon">📦</div>
+                <div class="kpi-data">
+                  <span class="kpi-label">Productos</span>
+                  <strong class="kpi-value" id="kpi-productos">0</strong>
+                </div>
               </div>
 
-              <h4>
-                Productos
-              </h4>
-
-              <p class="text-muted">
-                Alta, modificación, consulta y eliminación
-                de productos.
-              </p>
-
-              <button class="btn btn-primary" id="admin-productos">
-                Gestionar productos
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- ADMIN STOCK -->
-        <div class="col-12 col-md-6 col-lg-4">
-
-          <div class="card h-100 shadow-sm border-warning">
-
-            <div class="card-body text-center">
-
-              <div class="mb-3" style="font-size: 3rem;">
-                📊
+              <div class="kpi-card kpi-yellow" onclick="cambiarTabAdmin('stock')">
+                <div class="kpi-icon">⚠️</div>
+                <div class="kpi-data">
+                  <span class="kpi-label">Stock bajo / Crítico</span>
+                  <strong class="kpi-value" id="kpi-stock-bajo">0</strong>
+                </div>
               </div>
 
-              <h4>
-                Stock
-              </h4>
-
-              <p class="text-muted">
-                Consulta de existencias y productos
-                con stock mínimo.
-              </p>
-
-              <button class="btn btn-warning" id="admin-stock">
-                Ver stock
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- ADMIN PEDIDOS -->
-        <div class="col-12 col-md-6 col-lg-4">
-
-          <div class="card h-100 shadow-sm border-success">
-
-            <div class="card-body text-center">
-
-              <div class="mb-3" style="font-size: 3rem;">
-                🛒
+              <div class="kpi-card kpi-green" onclick="cambiarTabAdmin('pedidos')">
+                <div class="kpi-icon">🛒</div>
+                <div class="kpi-data">
+                  <span class="kpi-label">Pedidos Pendientes</span>
+                  <strong class="kpi-value" id="kpi-pendientes">0</strong>
+                </div>
               </div>
 
-              <h4>
-                Pedidos
-              </h4>
-
-              <p class="text-muted">
-                Consulta y seguimiento de los pedidos
-                realizados.
-              </p>
-
-              <button class="btn btn-success" id="admin-pedidos">
-                Ver pedidos
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- ADMIN CATEGORÍAS -->
-        <div class="col-12 col-md-6 col-lg-4">
-
-          <div class="card h-100 shadow-sm border-info">
-
-            <div class="card-body text-center">
-
-              <div class="mb-3" style="font-size: 3rem;">
-                🏷️
+              <div class="kpi-card kpi-purple" onclick="cambiarTabAdmin('usuarios')">
+                <div class="kpi-icon">👤</div>
+                <div class="kpi-data">
+                  <span class="kpi-label">Usuarios</span>
+                  <strong class="kpi-value" id="kpi-usuarios">0</strong>
+                </div>
               </div>
-
-              <h4>
-                Categorías
-              </h4>
-
-              <p class="text-muted">
-                Alta, modificación y eliminación de categorías.
-              </p>
-
-              <button class="btn btn-info text-white" id="admin-categorias">
-                Gestionar categorías
-              </button>
-
             </div>
 
-          </div>
-
-        </div>
-
-
-        <!-- ADMIN USUARIOS -->
-        <div class="col-12 col-md-6 col-lg-4">
-
-          <div class="card h-100 shadow-sm border-secondary">
-
-            <div class="card-body text-center">
-
-              <div class="mb-3" style="font-size: 3rem;">
-                👤
+            <!-- ACTIVIDAD RECIENTE / ÚLTIMOS PEDIDOS -->
+            <div class="card mt-4">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <div>
+                  <h3 class="card-title">Pedidos Recientes</h3>
+                  <p class="text-muted small mb-0">Últimos movimientos registrados en el e-commerce</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="cambiarTabAdmin('pedidos')">Ver todos los pedidos</button>
               </div>
-
-              <h4>
-                Usuarios
-              </h4>
-
-              <p class="text-muted">
-                Consulta de usuarios y su historial
-                de pedidos.
-              </p>
-
-              <button class="btn btn-secondary" id="admin-usuarios">
-                Ver usuarios
-              </button>
-
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Usuario</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboard-recent-orders">
+                      <tr><td colspan="5" class="text-center text-muted py-4">Cargando actividad...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
+          </section>
 
-          </div>
+          <!-- 2. SECCIÓN: GESTIÓN DE PRODUCTOS -->
+          <section id="admin-sec-productos" class="admin-sec">
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <h3 class="card-title">Catálogo de Productos</h3>
+                  <p class="text-muted small mb-0">Alta, modificación, consulta y eliminación</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-nuevo-producto">
+                  + Nuevo Producto
+                </button>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th style="width: 70px;">ID</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Mínimo</th>
+                        <th style="width: 150px;">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-admin-productos">
+                      <!-- Renderizado desde script.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. SECCIÓN: GESTIÓN DE CATEGORÍAS -->
+          <section id="admin-sec-categorias" class="admin-sec">
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <h3 class="card-title">Categorías del Sistema</h3>
+                  <p class="text-muted small mb-0">Alta, modificación y eliminación independiente</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-nueva-categoria">
+                  + Nueva Categoría
+                </button>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th style="width: 100px;">ID</th>
+                        <th>Nombre</th>
+                        <th style="width: 160px;">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-admin-categorias">
+                      <!-- Renderizado desde script.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. SECCIÓN: CONTROL DE STOCK -->
+          <section id="admin-sec-stock" class="admin-sec">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Control de Existencias</h3>
+                <p class="text-muted small mb-0">Monitoreo de existencias y productos con stock crítico</p>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Stock actual</th>
+                        <th>Stock mínimo</th>
+                        <th>Estado</th>
+                        <th style="width: 170px;">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-admin-stock">
+                      <!-- Renderizado desde script.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. SECCIÓN: GESTIÓN DE PEDIDOS -->
+          <section id="admin-sec-pedidos" class="admin-sec">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Seguimiento de Pedidos</h3>
+                <p class="text-muted small mb-0">Flujo de estados: Pendiente → Confirmado → Enviado → Entregado</p>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th style="width: 70px;">ID</th>
+                        <th>Fecha</th>
+                        <th>Usuario</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th style="width: 200px;">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-admin-pedidos">
+                      <!-- Renderizado desde script.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. SECCIÓN: USUARIOS -->
+          <section id="admin-sec-usuarios" class="admin-sec">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Clientes Registrados</h3>
+                <p class="text-muted small mb-0">Consulta de usuarios y acceso a sus historiales de compra</p>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th style="width: 80px;">ID</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th style="width: 140px;">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tabla-admin-usuarios">
+                      <!-- Renderizado desde script.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
 
         </div>
 
-      </div>
-
-
-      <!-- ÁREA DONDE MOSTRAREMOS LOS DATOS -->
-      <div id="admin-contenido" class="mt-5">
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- CARRITO SIDEBAR -->
-  <div id="cart-sidebar" class="cart-sidebar">
-
-    <div class="cart-header d-flex justify-content-between align-items-center">
-
-      <h3 class="mb-0">
-        Carrito
-        <span id="cart-counter" class="cart-counter">
-          0
-        </span>
-      </h3>
-
-      <button type="button" class="btn-close d-md-none" id="close-cart" aria-label="Cerrar"></button>
-
+      </main>
     </div>
+  </div>
 
+
+  <!-- =====================================================
+       CARRITO SIDEBAR & OVERLAY
+       ===================================================== -->
+  <aside id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <div class="d-flex align-items-center gap-2">
+        <span class="fs-5">🛒</span>
+        <h3 class="cart-title">Mi Carrito</h3>
+        <span id="cart-counter" class="cart-counter">0</span>
+      </div>
+      <button type="button" class="modal-close" id="close-cart" aria-label="Cerrar carrito">✕</button>
+    </div>
 
     <div class="cart-content">
-
-      <div id="carrito-items" class="cart-items">
-        <!-- Items del carrito -->
-      </div>
-
+      <ul id="carrito-items" class="cart-items">
+        <!-- Renderizado desde script.js -->
+      </ul>
 
       <div class="cart-footer">
-
-        <div class="cart-total">
-
-          <strong>
-            Total:
-            <span id="carrito-total">
-              $ 0
-            </span>
-          </strong>
-
+        <div class="cart-total-box">
+          <span class="cart-total-label">Total a pagar:</span>
+          <strong class="cart-total-val" id="carrito-total">$ 0</strong>
         </div>
 
-
-        <div class="cart-actions">
-
-          <button id="vaciar-carrito" class="btn btn-danger btn-sm">
-            Vaciar
-          </button>
-
-          <button id="realizar-compra" class="btn btn-success">
-            Comprar
-          </button>
-
+        <div class="cart-actions-group">
+          <button type="button" id="vaciar-carrito" class="btn btn-outline-danger btn-sm">Vaciar</button>
+          <button type="button" id="realizar-compra" class="btn btn-success flex-1">Finalizar Compra</button>
         </div>
-
       </div>
-
     </div>
+  </aside>
 
-  </div>
-
-
-  <!-- OVERLAY DEL CARRITO -->
-  <div id="cart-overlay" class="cart-overlay">
-  </div>
+  <div id="cart-overlay" class="cart-overlay"></div>
 
 
-  <!-- MODAL COMPRA EXITOSA -->
-  <div class="modal fade" id="compraExitosaModal" tabindex="-1" aria-labelledby="compraExitosaModalLabel"
-    aria-hidden="true">
+  <!-- =====================================================
+       MODALES VANILLA (SIN FRAMEWORKS)
+       ===================================================== -->
 
-    <div class="modal-dialog modal-dialog-centered">
-
-      <div class="modal-content">
-
-
-        <div class="modal-header bg-success text-white">
-
-          <h5 class="modal-title" id="compraExitosaModalLabel">
-            ¡Compra Realizada!
-          </h5>
-
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar">
-          </button>
-
+  <!-- 1. MODAL COMPRA EXITOSA -->
+  <div class="modal-wrapper" id="compraExitosaModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-content text-center">
+        <div class="modal-icon-success">✓</div>
+        <h3 class="modal-title">¡Compra Realizada con Éxito!</h3>
+        <p class="text-muted mt-2">
+          Tu pedido fue registrado en el sistema con estado <strong>PENDIENTE</strong>. Podés hacerle seguimiento desde la administración.
+        </p>
+        <div class="modal-highlight my-3">
+          <span>Total pagado:</span>
+          <strong class="fs-4 text-primary" id="modal-total">$ 0</strong>
         </div>
-
-
-        <div class="modal-body text-center">
-
-          <div class="mb-3">
-
-            <div class="text-success" style="font-size: 4rem;">
-              ✓
-            </div>
-
-          </div>
-
-
-          <h4>
-            ¡Tu compra se realizó exitosamente!
-          </h4>
-
-
-          <p class="text-muted">
-            Gracias por tu compra.
-            Tu pedido fue registrado correctamente.
-          </p>
-
-
-          <p>
-
-            <strong>
-              Total pagado:
-              <span id="modal-total">
-                $ 0
-              </span>
-            </strong>
-
-          </p>
-
-        </div>
-
-
-        <div class="modal-footer">
-
-          <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-primary" onclick="cerrarModal('compraExitosaModal')">
             Continuar Comprando
           </button>
-
         </div>
-
       </div>
-
     </div>
-
   </div>
 
-
-  <!-- MODAL CREAR / EDITAR PRODUCTO -->
-  <div class="modal fade" id="productoModal" tabindex="-1" aria-labelledby="productoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <!-- 2. MODAL CREAR / EDITAR PRODUCTO -->
+  <div class="modal-wrapper" id="productoModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
       <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="productoModalLabel">Nuevo Producto</h3>
+          <button type="button" class="modal-close" onclick="cerrarModal('productoModal')">✕</button>
+        </div>
         <form id="form-producto">
-          <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title" id="productoModalLabel">Nuevo Producto</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-          </div>
           <div class="modal-body">
             <input type="hidden" id="prod-id" />
 
-            <div class="mb-3">
-              <label for="prod-nombre" class="form-label fw-bold">Nombre *</label>
+            <div class="form-group mb-3">
+              <label for="prod-nombre" class="form-label">Nombre del Producto *</label>
               <input type="text" class="form-control" id="prod-nombre" required placeholder="Ej: Teclado Mecánico RGB" />
             </div>
 
-            <div class="mb-3">
-              <label for="prod-categoria" class="form-label fw-bold">Categoría *</label>
+            <div class="form-group mb-3">
+              <label for="prod-categoria" class="form-label">Categoría *</label>
               <select class="form-select" id="prod-categoria" required>
                 <option value="">Seleccione una categoría...</option>
               </select>
             </div>
 
-            <div class="mb-3">
-              <label for="prod-descripcion" class="form-label fw-bold">Descripción</label>
-              <textarea class="form-control" id="prod-descripcion" rows="3" placeholder="Descripción del producto..."></textarea>
+            <div class="form-group mb-3">
+              <label for="prod-descripcion" class="form-label">Descripción</label>
+              <textarea class="form-control" id="prod-descripcion" rows="3" placeholder="Detalles y características del producto..."></textarea>
             </div>
 
-            <div class="row g-2 mb-3">
-              <div class="col-6">
-                <label for="prod-precio" class="form-label fw-bold">Precio ($) *</label>
-                <input type="number" class="form-control" id="prod-precio" step="0.01" min="0.01" required placeholder="Ej: 45000" />
-              </div>
-              <div class="col-6">
-                <label for="prod-imagen" class="form-label fw-bold">URL de Imagen</label>
-                <input type="text" class="form-control" id="prod-imagen" placeholder="Ej: img/producto.jpg o https://..." />
+            <div class="form-group mb-3">
+              <label for="prod-precio" class="form-label">Precio ($) *</label>
+              <input type="number" class="form-control" id="prod-precio" step="0.01" min="0.01" required placeholder="Ej: 45000" />
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="prod-imagen-file" class="form-label">Imagen del Producto</label>
+              <input
+                type="file"
+                class="form-control"
+                id="prod-imagen-file"
+                accept="image/jpeg,image/png,image/webp"
+              />
+              <input type="hidden" id="prod-imagen-url" value="" />
+              <div id="prod-imagen-info" class="file-preview-box mt-2" style="display: none;">
+                <img id="prod-imagen-preview" src="" alt="Vista previa del producto" class="img-preview-thumb" />
+                <div class="file-preview-details">
+                  <span id="prod-imagen-nombre" class="file-preview-name"></span>
+                  <span class="file-preview-hint small text-muted">Esta imagen se mostrará en la tienda</span>
+                </div>
               </div>
             </div>
 
-            <div class="row g-2">
-              <div class="col-6">
-                <label for="prod-stock" class="form-label fw-bold">Stock *</label>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="prod-stock" class="form-label">Stock Actual *</label>
                 <input type="number" class="form-control" id="prod-stock" min="0" required placeholder="Ej: 15" />
               </div>
-              <div class="col-6">
-                <label for="prod-stock-minimo" class="form-label fw-bold">Stock Mínimo *</label>
+              <div class="form-group">
+                <label for="prod-stock-minimo" class="form-label">Stock Mínimo *</label>
                 <input type="number" class="form-control" id="prod-stock-minimo" min="0" required value="5" />
               </div>
             </div>
 
-            <div id="modal-producto-alerta" class="alert alert-danger mt-3 d-none" role="alert"></div>
+            <div id="modal-producto-alerta" class="alert-box alert-danger mt-3 d-none"></div>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-            <button type="submit" class="btn btn-primary" id="btn-guardar-producto">Guardar</button>
+            <button type="button" class="btn btn-outline" onclick="cerrarModal('productoModal')">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btn-guardar-producto">Guardar Producto</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-
-  <!-- MODAL CONFIRMAR ELIMINACIÓN PRODUCTO -->
-  <div class="modal fade" id="confirmarEliminarModal" tabindex="-1" aria-labelledby="confirmarEliminarModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header bg-danger text-white">
-          <h5 class="modal-title" id="confirmarEliminarModalLabel">Confirmar Eliminación</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+  <!-- 3. MODAL CONFIRMAR ELIMINACIÓN PRODUCTO -->
+  <div class="modal-wrapper" id="confirmarEliminarModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-content text-center">
+        <div class="modal-icon-danger">🗑️</div>
+        <h3 class="modal-title">¿Eliminar Producto?</h3>
+        <p class="text-muted mt-2">Esta acción quitará el producto del catálogo.</p>
+        <div class="modal-highlight my-2">
+          <strong id="eliminar-producto-nombre"></strong>
         </div>
-        <div class="modal-body text-center py-4">
-          <p class="fs-5 mb-1">¿Estás seguro de que deseas eliminar este producto?</p>
-          <p class="text-primary fw-bold fs-6" id="eliminar-producto-nombre"></p>
-          <small class="text-danger">Esta acción eliminará el producto del catálogo.</small>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <div class="modal-footer justify-content-center mt-3">
+          <button type="button" class="btn btn-outline" onclick="cerrarModal('confirmarEliminarModal')">Cancelar</button>
           <button type="button" class="btn btn-danger" id="btn-confirmar-eliminar">Eliminar</button>
         </div>
       </div>
     </div>
   </div>
 
-
-  <!-- MODAL CREAR / EDITAR CATEGORÍA -->
-  <div class="modal fade" id="categoriaModal" tabindex="-1" aria-labelledby="categoriaModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+  <!-- 4. MODAL CREAR / EDITAR CATEGORÍA -->
+  <div class="modal-wrapper" id="categoriaModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog-sm">
       <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="categoriaModalLabel">Nueva Categoría</h3>
+          <button type="button" class="modal-close" onclick="cerrarModal('categoriaModal')">✕</button>
+        </div>
         <form id="form-categoria">
-          <div class="modal-header bg-info text-white">
-            <h5 class="modal-title" id="categoriaModalLabel">Nueva Categoría</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-          </div>
           <div class="modal-body">
             <input type="hidden" id="cat-id" />
-
-            <div class="mb-3">
-              <label for="cat-nombre" class="form-label fw-bold">Nombre de la categoría *</label>
+            <div class="form-group mb-3">
+              <label for="cat-nombre" class="form-label">Nombre de la Categoría *</label>
               <input type="text" class="form-control" id="cat-nombre" required placeholder="Ej: Audio, Periféricos, Componentes" />
             </div>
-
-            <div id="modal-categoria-alerta" class="alert alert-danger mt-3 d-none" role="alert"></div>
+            <div id="modal-categoria-alerta" class="alert-box alert-danger mt-2 d-none"></div>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-            <button type="submit" class="btn btn-info text-white" id="btn-guardar-categoria">Guardar</button>
+            <button type="button" class="btn btn-outline" onclick="cerrarModal('categoriaModal')">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btn-guardar-categoria">Guardar Categoría</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. MODAL CONFIRMAR ELIMINACIÓN CATEGORÍA -->
+  <div class="modal-wrapper" id="confirmarEliminarCategoriaModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-content text-center">
+        <div class="modal-icon-danger">⚠️</div>
+        <h3 class="modal-title">¿Eliminar Categoría?</h3>
+        <p class="text-muted mt-2">No se podrá eliminar si tiene productos asociados.</p>
+        <div class="modal-highlight my-2">
+          <strong id="eliminar-categoria-nombre"></strong>
+        </div>
+        <div class="modal-footer justify-content-center mt-3">
+          <button type="button" class="btn btn-outline" onclick="cerrarModal('confirmarEliminarCategoriaModal')">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btn-confirmar-eliminar-categoria">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. MODAL HISTORIAL PEDIDOS USUARIO -->
+  <div class="modal-wrapper" id="historialPedidosModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Historial de Pedidos</h3>
+            <p class="text-muted small mb-0" id="historial-usuario-info">Usuario: -</p>
+          </div>
+          <button type="button" class="modal-close" onclick="cerrarModal('historialPedidosModal')">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge badge-primary" id="historial-pedidos-count">0 pedidos</span>
+          </div>
+          <div id="historial-pedidos-contenido">
+            <!-- Renderizado desde script.js -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="cerrarModal('historialPedidosModal')">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 7. MODAL ACTUALIZAR STOCK -->
+  <div class="modal-wrapper" id="stockModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Actualizar Stock</h3>
+          <button type="button" class="modal-close" onclick="cerrarModal('stockModal')">✕</button>
+        </div>
+        <form id="form-stock">
+          <div class="modal-body">
+            <input type="hidden" id="stock-prod-id" />
+            <div class="mb-3">
+              <span class="text-muted small d-block">Producto:</span>
+              <strong class="fs-5" id="stock-prod-nombre">-</strong>
+            </div>
+            <div class="mb-3">
+              <span class="text-muted small d-block">Stock actual:</span>
+              <strong class="fs-6 text-primary" id="stock-prod-actual">0</strong> unidades
+            </div>
+            <div class="form-group mb-3">
+              <label for="stock-cantidad-agregar" class="form-label">Cantidad a agregar *</label>
+              <input
+                type="number"
+                class="form-control"
+                id="stock-cantidad-agregar"
+                min="1"
+                step="1"
+                required
+                placeholder="Ej: 9"
+              />
+              <span class="text-muted small mt-1 d-block">
+                Se sumará al stock actual disponible.
+              </span>
+            </div>
+            <div id="modal-stock-alerta" class="alert-box alert-danger mt-2 d-none"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="cerrarModal('stockModal')">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btn-guardar-stock">Agregar unidades</button>
           </div>
         </form>
       </div>
@@ -614,81 +774,7 @@
   </div>
 
 
-  <!-- MODAL CONFIRMAR ELIMINACIÓN CATEGORÍA -->
-  <div class="modal fade" id="confirmarEliminarCategoriaModal" tabindex="-1" aria-labelledby="confirmarEliminarCategoriaModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header bg-danger text-white">
-          <h5 class="modal-title" id="confirmarEliminarCategoriaModalLabel">Confirmar Eliminación</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        </div>
-        <div class="modal-body text-center py-4">
-          <p class="fs-5 mb-1">¿Estás seguro de que deseas eliminar esta categoría?</p>
-          <p class="text-danger fw-bold fs-6" id="eliminar-categoria-nombre"></p>
-          <small class="text-muted">No se podrá eliminar si tiene productos asociados.</small>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-danger" id="btn-confirmar-eliminar-categoria">Eliminar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- MODAL HISTORIAL PEDIDOS USUARIO -->
-  <div class="modal fade" id="historialPedidosModal" tabindex="-1" aria-labelledby="historialPedidosModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header bg-dark text-white">
-          <h5 class="modal-title" id="historialPedidosModalLabel">Historial de Pedidos</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        </div>
-        <div class="modal-body">
-          <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-            <h6 class="mb-0 text-muted" id="historial-usuario-info">Usuario: -</h6>
-            <span class="badge bg-primary" id="historial-pedidos-count">0 pedidos</span>
-          </div>
-          <div id="historial-pedidos-contenido">
-            <!-- Pedidos del usuario -->
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- FOOTER -->
-  <footer id="redes-sociales" class="bg-light p-4 mt-5 d-flex justify-content-between align-items-center">
-
-    <img src="https://dummyimage.com/120x120/cccccc/000000.png" width="120" height="120" alt="Logo TechLab" />
-
-
-    <div class="d-flex gap-4">
-
-      <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
-        Facebook
-      </a>
-
-      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
-        Instagram
-      </a>
-
-      <a href="https://www.x.com" target="_blank" rel="noopener noreferrer">
-        X
-      </a>
-
-    </div>
-
-  </footer>
-
-
-  <!-- JAVASCRIPT -->
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+  <!-- SCRIPT VANILLA JS -->
   <script src="js/script.js"></script>
 
 </body>

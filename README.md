@@ -1,7 +1,7 @@
 # TechLab E-Commerce
 
 Trabajo Final Integrador del curso Java Spring Boot + MySQL + JavaScript.  
-Sistema de e-commerce completo con catálogo de productos, carrito de compras con persistencia local, panel de administración con operaciones CRUD para productos y categorías, control de stock y seguimiento del ciclo de vida de pedidos.
+Aplicación web de comercio electrónico con catálogo de productos, carrito de compras con persistencia local, panel de administración, gestión de productos y categorías, control de inventario y seguimiento de pedidos. El frontend consume una API REST desarrollada con Spring Boot y persistencia en MySQL.
 
 ---
 
@@ -32,6 +32,7 @@ Sistema de e-commerce completo con catálogo de productos, carrito de compras co
 ## 📋 Requisitos del Sistema
 
 - **JDK 25** instalado y configurado en el `PATH`.
+- Conexión a Internet en el primer uso del Maven Wrapper, para descargar las dependencias necesarias.
 - **MySQL Server** en ejecución en `localhost:3306`.
 - **Navegador web moderno** (Chrome, Firefox, Edge).
 - Extensión **Live Server** para Visual Studio Code (o cualquier servidor web estático en el puerto 5500).
@@ -52,10 +53,12 @@ Hibernate creará y actualizará automáticamente las tablas (`productos`, `pedi
 ### 2. Variable de Entorno
 La aplicación utiliza la variable de entorno `DB_PASSWORD` para conectarse a MySQL de forma segura.
 
-En Windows PowerShell:
+En Windows PowerShell (en la misma terminal donde se iniciará el backend):
 ```powershell
-$env:DB_PASSWORD="tu_contraseña_aqui"
+$env:DB_PASSWORD = Read-Host "Contraseña de MySQL"
 ```
+
+La contraseña no debe guardarse en el repositorio. El archivo `backend/src/main/resources/application.properties` utiliza `spring.datasource.password=${DB_PASSWORD}`. El usuario configurado es `root`; si se utiliza otro usuario, será necesario ajustar esa configuración localmente.
 
 En CMD:
 ```cmd
@@ -75,7 +78,7 @@ El backend iniciará en:
 (API base: `http://localhost:8080/api`)
 
 ### 4. Iniciar el Frontend
-Abrí la raíz del proyecto (`C:\01.programacion\techlab-ecommerce`) con VS Code y lanzá `index.html` utilizando la extensión **Live Server** en el puerto `5500`.
+Abrí la carpeta raíz del proyecto con VS Code y lanzá `index.html` utilizando la extensión **Live Server** en el puerto `5500`.
 
 La aplicación estará accesible en:
 **http://127.0.0.1:5500** o **http://localhost:5500**
@@ -97,13 +100,14 @@ La aplicación estará accesible en:
 - Modal de confirmación de compra y vaciado automático del carrito.
 
 ### 3. Panel de Administración
-El panel de control cuenta con 5 módulos temáticos:
+El panel administrativo incluye un dashboard de indicadores y cinco módulos de gestión:
 
 - **📦 Gestión de Productos (CRUD Completo):**
   - Alta de nuevo producto mediante modal interactivo con validaciones (nombre, categoría mediante selector desplegable cargado dinámicamente de `/api/categorias`, precio > 0, stock >= 0, stock mínimo >= 0).
   - Modificación de productos existentes (`PUT /api/productos/{id}`).
   - Eliminación con confirmación modal (`DELETE /api/productos/{id}`).
   - Actualización automática de la tabla administrativa y del catálogo de la tienda.
+  - Carga de imágenes JPG, PNG o WEBP, con tamaño máximo de 5 MB por archivo.
 
 - **🏷️ Gestión de Categorías (CRUD Completo):**
   - Gestión independiente de categorías (`/api/categorias`).
@@ -113,6 +117,7 @@ El panel de control cuenta con 5 módulos temáticos:
 
 - **📊 Control de Stock:**
   - Visualización del stock actual y stock mínimo de cada producto.
+  - Reposición de existencias desde el panel de administración.
   - Distintivos visuales dinámicos: *Disponible* (verde), *Stock bajo* (amarillo) y *Sin stock* (gris/rojo).
 
 - **🛒 Seguimiento de Pedidos (Ciclo de Vida):**
@@ -142,11 +147,11 @@ El backend implementa un `GlobalExceptionHandler` con `@RestControllerAdvice` qu
 | Transición inválida de estado | `400 Bad Request` | Un pedido cancelado/entregado no puede cambiar de estado |
 | Violación de validación de formulario | `400 Bad Request` | Error en el campo 'X': descripción |
 | Integridad referencial (ej: eliminar producto con pedidos) | `400 Bad Request` | No se puede completar la operación por registros asociados |
-| Errores no controlados | `500 Internal Error`| Ocurrió un error interno en el servidor (sin stack trace) |
+| Errores no controlados | `500 Internal Server Error` | Ocurrió un error interno en el servidor (sin stack trace) |
 
 ---
 
-## 👥 Estructura del Código
+## 🗂️ Estructura del Código
 
 ```text
 backend/src/main/java/com/techlab/backend/
@@ -185,3 +190,92 @@ backend/src/main/java/com/techlab/backend/
 │   └── Usuario.java
 └── BackendApplication.java
 ```
+
+
+---
+
+## 📷 Gestión de Imágenes de Productos
+
+Desde el formulario de productos del panel administrativo se pueden subir imágenes mediante el endpoint `POST /api/productos/upload`.
+
+- **Formatos admitidos:** JPG, PNG y WEBP.
+- **Tamaño máximo:** 5 MB por archivo.
+- **Almacenamiento:** carpeta `img/productos/` del proyecto.
+- **Persistencia:** MySQL guarda la ruta relativa en el campo `imagen_url`.
+- **Visualización:** el backend sirve los archivos para que puedan mostrarse en la tienda y en el panel administrativo.
+
+**Importante:** conservá la estructura de carpetas del repositorio y las imágenes incluidas en `img/productos/`. Para ejecutar el proyecto desde otra ubicación, comprobá que el backend tenga acceso a la carpeta de imágenes configurada. La base de datos y los archivos de imagen son recursos distintos: crear las tablas no restaura automáticamente los registros ni las imágenes.
+
+---
+
+## 🧪 Pruebas Automatizadas
+
+El backend incluye pruebas con **JUnit y Mockito** para controladores, servicios y carga del contexto de Spring Boot.
+
+Desde la carpeta `backend`, con MySQL iniciado y `DB_PASSWORD` configurada en la terminal:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+**Última verificación realizada: 30/11/2026**
+
+| Indicador | Resultado |
+|---|---:|
+| Pruebas ejecutadas | 28 |
+| Pruebas aprobadas | 28 |
+| Fallos | 0 |
+| Errores | 0 |
+| Compilación y pruebas | `BUILD SUCCESS` |
+
+> Algunas pruebas inicializan el contexto de Spring Boot y requieren acceso a la base de datos MySQL configurada.
+
+---
+
+## 📦 Compilación y Ejecución del JAR
+
+Para compilar el backend, ejecutar las pruebas y generar el JAR:
+
+```powershell
+cd backend
+.\mvnw.cmd clean package
+```
+
+El archivo resultante se genera en:
+
+```text
+backend/target/backend-0.0.1-SNAPSHOT.jar
+```
+
+Para iniciarlo, desde `backend`, con MySQL en ejecución y `DB_PASSWORD` configurada:
+
+```powershell
+java -jar target/backend-0.0.1-SNAPSHOT.jar
+```
+
+El servidor escucha en `http://localhost:8080`. El frontend se inicia por separado con Live Server en el puerto `5500`.
+
+**Nota:** los archivos de `target/` se generan localmente y están excluidos de Git; no es necesario subir el JAR compilado al repositorio.
+
+---
+
+## 🔍 Verificación Rápida
+
+1. Iniciá MySQL y comprobá que exista la base de datos `techlab_ecommerce`.
+2. Configurá `DB_PASSWORD` e iniciá el backend.
+3. Abrí `http://localhost:8080/api/productos` y verificá que responda la API.
+4. Iniciá Live Server sobre `index.html` y abrí `http://127.0.0.1:5500`.
+5. Probá el catálogo, el carrito y el panel administrativo (productos, categorías, stock, pedidos y usuarios).
+
+### Datos de demostración
+
+La creación automática de tablas mediante Hibernate **no equivale a cargar datos de ejemplo**. Si la base de datos está vacía, primero se deberán registrar las categorías y los productos necesarios desde la aplicación o mediante un procedimiento de carga de datos apropiado. Los pedidos e historiales existentes en la computadora de desarrollo no se transfieren por el solo hecho de clonar el repositorio.
+
+---
+
+## 🔐 Consideraciones de Configuración
+
+- No subir contraseñas, archivos `.env` con credenciales ni copias privadas de la base de datos.
+- Mantener la variable `DB_PASSWORD` configurada en la sesión donde se ejecuta Java.
+- La configuración actual utiliza MySQL en `localhost:3306` y el usuario `root`; otros entornos pueden requerir ajustes.
+- El proyecto está preparado para ejecución y evaluación local. No se documenta aquí un despliegue público ni un sistema de autenticación de administradores.
